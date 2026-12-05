@@ -1,0 +1,176 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//three-whips-calendar//TeamSideline team calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Three Whips FC Soccer
+X-WR-TIMEZONE:America/Los_Angeles
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:teamsideline-2026-fall-winter-coed-35-9690.teamsideline.com@three-whips
+ -calendar
+DTSTAMP:20261205T204148Z
+LAST-MODIFIED:20261205T204148Z
+SEQUENCE:0
+DTSTART:20261106T024500Z
+DTEND:20261106T034500Z
+SUMMARY:The Omegas vs Three Whips FC
+DESCRIPTION:The Omegas (home) vs Three Whips FC (away)\nField: Highlands So
+ uth\n\nScores and standings: https://teamsideline.com/sites/sancarlosca/sc
+ hedule/741374/Coed-35\n\nUpdated Dec 5\, 2026 12:41 PM PST
+LOCATION:Highlands Park\, 2600 Melendy Drive\, San Carlos\, CA 94070
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:teamsideline-2026-fall-winter-coed-35-9693.teamsideline.com@three-whips
+ -calendar
+DTSTAMP:20261205T204148Z
+LAST-MODIFIED:20261205T204148Z
+SEQUENCE:0
+DTSTART:20261113T044500Z
+DTEND:20261113T054500Z
+SUMMARY:Three Whips FC vs Suite Ballers
+DESCRIPTION:Three Whips FC (home) vs Suite Ballers (away)\nField: Highlands
+  South\n\nScores and standings: https://teamsideline.com/sites/sancarlosca
+ /schedule/741374/Coed-35\n\nUpdated Dec 5\, 2026 12:41 PM PST
+LOCATION:Highlands Park\, 2600 Melendy Drive\, San Carlos\, CA 94070
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:teamsideline-2026-fall-winter-coed-35-9696.teamsideline.com@three-whips
+ -calendar
+DTSTAMP:20261205T204148Z
+LAST-MODIFIED:20261205T204148Z
+SEQUENCE:0
+DTSTART:20261120T024500Z
+DTEND:20261120T034500Z
+SUMMARY:Aftershocks vs Three Whips FC
+DESCRIPTION:Aftershocks (home) vs Three Whips FC (away)\nField: Highlands S
+ outh\n\nScores and standings: https://teamsideline.com/sites/sancarlosca/s
+ chedule/741374/Coed-35\n\nUpdated Dec 5\, 2026 12:41 PM PST
+LOCATION:Highlands Park\, 2600 Melendy Drive\, San Carlos\, CA 94070
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:teamsideline-2026-fall-winter-coed-35-9699.teamsideline.com@three-whips
+ -calendar
+DTSTAMP:20261205T204148Z
+LAST-MODIFIED:20261205T204148Z
+SEQUENCE:0
+DTSTART:20261204T034500Z
+DTEND:20261204T044500Z
+SUMMARY:Sapphire vs Three Whips FC
+DESCRIPTION:Sapphire (home) vs Three Whips FC (away)\nField: Highlands Sout
+ h\n\nScores and standings: https://teamsideline.com/sites/sancarlosca/sche
+ dule/741374/Coed-35\n\nUpdated Dec 5\, 2026 12:41 PM PST
+LOCATION:Highlands Park\, 2600 Melendy Drive\, San Carlos\, CA 94070
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:teamsideline-2026-fall-winter-coed-35-9702.teamsideline.com@three-whips
+ -calendar
+DTSTAMP:20261205T204148Z
+LAST-MODIFIED:20261205T204148Z
+SEQUENCE:0
+DTSTART:20261211T020000Z
+DTEND:20261211T030000Z
+SUMMARY:Three Whips FC vs Ker Pow!! FC
+DESCRIPTION:Three Whips FC (home) vs Ker Pow!! FC (away)\nField: Highlands 
+ South\n\nScores and standings: https://teamsideline.com/sites/sancarlosca/
+ schedule/741374/Coed-35\n\nUpdated Dec 5\, 2026 12:41 PM PST
+LOCATION:Highlands Park\, 2600 Melendy Drive\, San Carlos\, CA 94070
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:teamsideline-2026-fall-winter-coed-35-9705.teamsideline.com@three-whips
+ -calendar
+DTSTAMP:20261205T204148Z
+LAST-MODIFIED:20261205T204148Z
+SEQUENCE:0
+DTSTART:20261218T040000Z
+DTEND:20261218T050000Z
+SUMMARY:Three Whips FC vs The Omegas
+DESCRIPTION:Three Whips FC (home) vs The Omegas (away)\nField: Highlands So
+ uth\n\nScores and standings: https://teamsideline.com/sites/sancarlosca/sc
+ hedule/741374/Coed-35\n\nUpdated Dec 5\, 2026 12:41 PM PST
+LOCATION:Highlands Park\, 2600 Melendy Drive\, San Carlos\, CA 94070
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:teamsideline-2026-fall-winter-coed-35-9708.teamsideline.com@three-whips
+ -calendar
+DTSTAMP:20261205T204148Z
+LAST-MODIFIED:20261205T204148Z
+SEQUENCE:0
+DTSTART:20270108T020000Z
+DTEND:20270108T030000Z
+SUMMARY:Suite Ballers vs Three Whips FC
+DESCRIPTION:Suite Ballers (home) vs Three Whips FC (away)\nField: Highlands
+  South\n\nScores and standings: https://teamsideline.com/sites/sancarlosca
+ /schedule/741374/Coed-35\n\nUpdated Dec 5\, 2026 12:41 PM PST
+LOCATION:Highlands Park\, 2600 Melendy Drive\, San Carlos\, CA 94070
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:teamsideline-2026-fall-winter-coed-35-9659.teamsideline.com@three-whips
+ -calendar
+DTSTAMP:20261205T204148Z
+LAST-MODIFIED:20261205T204148Z
+SEQUENCE:0
+DTSTART:20270115T020000Z
+DTEND:20270115T030000Z
+SUMMARY:Playoffs: 1st vs 4th
+DESCRIPTION:Playoff slot: 1st vs 4th. The teams are not set yet.\nThis even
+ t updates once the league sets the matchups\, and disappears if Three Whip
+ s FC is not playing in it.\nField: Highlands South\n\nScores and standings
+ : https://teamsideline.com/sites/sancarlosca/schedule/741374/Coed-35\n\nUp
+ dated Dec 5\, 2026 12:41 PM PST
+LOCATION:Highlands Park\, 2600 Melendy Drive\, San Carlos\, CA 94070
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:teamsideline-2026-fall-winter-coed-35-9660.teamsideline.com@three-whips
+ -calendar
+DTSTAMP:20261205T204148Z
+LAST-MODIFIED:20261205T204148Z
+SEQUENCE:0
+DTSTART:20270115T030000Z
+DTEND:20270115T040000Z
+SUMMARY:Playoffs: 2nd vs 3rd
+DESCRIPTION:Playoff slot: 2nd vs 3rd. The teams are not set yet.\nThis even
+ t updates once the league sets the matchups\, and disappears if Three Whip
+ s FC is not playing in it.\nField: Highlands South\n\nScores and standings
+ : https://teamsideline.com/sites/sancarlosca/schedule/741374/Coed-35\n\nUp
+ dated Dec 5\, 2026 12:41 PM PST
+LOCATION:Highlands Park\, 2600 Melendy Drive\, San Carlos\, CA 94070
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+BEGIN:VEVENT
+UID:teamsideline-2026-fall-winter-coed-35-9661.teamsideline.com@three-whips
+ -calendar
+DTSTAMP:20261205T204148Z
+LAST-MODIFIED:20261205T204148Z
+SEQUENCE:0
+DTSTART:20270115T040000Z
+DTEND:20270115T050000Z
+SUMMARY:Playoffs: G1 Winner vs G2 Winner
+DESCRIPTION:Playoff slot: G1 Winner vs G2 Winner. The teams are not set yet
+ .\nThis event updates once the league sets the matchups\, and disappears i
+ f Three Whips FC is not playing in it.\nField: Highlands South\n\nScores a
+ nd standings: https://teamsideline.com/sites/sancarlosca/schedule/741374/C
+ oed-35\n\nUpdated Dec 5\, 2026 12:41 PM PST
+LOCATION:Highlands Park\, 2600 Melendy Drive\, San Carlos\, CA 94070
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+END:VEVENT
+END:VCALENDAR

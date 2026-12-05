@@ -1,0 +1,121 @@
+name: Update calendar
+
+on:
+  schedule:
+    # Twice a day, 14:23 and 20:23 UTC (morning and midday Pacific). Off the top of the hour on
+    # purpose: GitHub delays or drops scheduled runs during the high-load window at :00. Runs only
+    # commit when something changed, so the extra run is free.
+    - cron: "23 14,20 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - config.json
+      - venues.json
+      - build_calendar.py
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-calendar
+  cancel-in-progress: false
+
+env:
+  ALERT_LABEL: calendar-alert
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      # Exit code 75 means the league feed did not answer for about 10 minutes of retries. Nothing
+      # was written and nothing is broken, so the run ends without an alert and the next one tries
+      # again. If the feed stays down for a day, the healthcheck below emails the owner.
+      - name: Build calendar from the TeamSideline feed
+        id: build
+        run: |
+          status=0
+          python build_calendar.py || status=$?
+          if [ "$status" = 75 ]; then
+            echo "::warning::The league feed did not answer, so nothing was updated. The next run will try again."
+            echo "unreachable=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          exit "$status"
+
+      - name: Commit and push if anything changed
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Calendar is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/three-whips.ics state.json seasons/
+          git commit -m "Update calendar $(date -u +%Y-%m-%d)"
+          git push
+
+      # ---- alerting -------------------------------------------------------------------------
+      # On failure: open a GitHub issue (or comment on the existing one) and tell the dead man's
+      # switch right away. On success: close any open alert issue and ping the switch so it knows
+      # we are alive. If no ping arrives for a day, healthchecks.io emails the owner, which also
+      # catches the case where GitHub has silently disabled the scheduled workflow.
+
+      - name: Open or update the failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --label "$ALERT_LABEL" --state open --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue comment "$number" --body "Still failing: $RUN_URL"
+          else
+            gh issue create --label "$ALERT_LABEL" --title "Calendar update is failing" --body "$(cat <<BODY
+          The scheduled calendar build failed. Subscribers keep the last published feed until this is fixed.
+
+          Failed run: $RUN_URL
+
+          Common causes: the TeamSideline feed returned something other than a calendar (for example its Cloudflare bot check), the feed changed in a way the parser does not recognise (the run log names the value it could not read), or the team name in config.json no longer matches the feed. A feed that is only unreachable does not open this issue. This issue closes itself when a run succeeds again.
+          BODY
+          )"
+          fi
+
+      # A run that could not reach the feed proves nothing about an open problem, so it leaves the issue open.
+      - name: Close the failure issue after a successful run
+        if: success() && steps.build.outputs.unreachable != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for number in $(gh issue list --label "$ALERT_LABEL" --state open --json number --jq '.[].number'); do
+            gh issue close "$number" --comment "Recovered: $RUN_URL"
+          done
+
+      - name: Ping the dead man's switch
+        if: always()
+        env:
+          HEALTHCHECK_URL: ${{ secrets.HEALTHCHECK_URL }}
+          OUTCOME: ${{ job.status }}
+          UNREACHABLE: ${{ steps.build.outputs.unreachable }}
+        run: |
+          if [ -z "$HEALTHCHECK_URL" ]; then
+            echo "HEALTHCHECK_URL secret not set; skipping."
+            exit 0
+          fi
+          # Neither success nor failure: record it in the check's log without changing its state, so
+          # only a full day without a successful run sends an email.
+          if [ "$UNREACHABLE" = "true" ]; then
+            curl -fsS -m 10 --retry 3 -o /dev/null --data-raw "League feed unreachable: $RUN_URL" "$HEALTHCHECK_URL/log" \
+              || echo "Could not log to the healthcheck; ignoring."
+            exit 0
+          fi
+          suffix=""
+          [ "$OUTCOME" = "success" ] || suffix="/fail"
+          curl -fsS -m 10 --retry 3 -o /dev/null "$HEALTHCHECK_URL$suffix"

@@ -1,0 +1,106 @@
+{
+  "games": [
+    {
+      "all_day": false,
+      "away": "Three Whips FC",
+      "end": "2026-11-05T19:45:00-08:00",
+      "home": "The Omegas",
+      "location": "Highlands Park - Highlands South",
+      "playoff": false,
+      "start": "2026-11-05T18:45:00-08:00",
+      "uid": "9690.teamsideline.com"
+    },
+    {
+      "all_day": false,
+      "away": "Suite Ballers",
+      "end": "2026-11-12T21:45:00-08:00",
+      "home": "Three Whips FC",
+      "location": "Highlands Park - Highlands South",
+      "playoff": false,
+      "start": "2026-11-12T20:45:00-08:00",
+      "uid": "9693.teamsideline.com"
+    },
+    {
+      "all_day": false,
+      "away": "Three Whips FC",
+      "end": "2026-11-19T19:45:00-08:00",
+      "home": "Aftershocks",
+      "location": "Highlands Park - Highlands South",
+      "playoff": false,
+      "start": "2026-11-19T18:45:00-08:00",
+      "uid": "9696.teamsideline.com"
+    },
+    {
+      "all_day": false,
+      "away": "Three Whips FC",
+      "end": "2026-12-03T20:45:00-08:00",
+      "home": "Sapphire",
+      "location": "Highlands Park - Highlands South",
+      "playoff": false,
+      "start": "2026-12-03T19:45:00-08:00",
+      "uid": "9699.teamsideline.com"
+    },
+    {
+      "all_day": false,
+      "away": "Ker Pow!! FC",
+      "end": "2026-12-10T19:00:00-08:00",
+      "home": "Three Whips FC",
+      "location": "Highlands Park - Highlands South",
+      "playoff": false,
+      "start": "2026-12-10T18:00:00-08:00",
+      "uid": "9702.teamsideline.com"
+    },
+    {
+      "all_day": false,
+      "away": "The Omegas",
+      "end": "2026-12-17T21:00:00-08:00",
+      "home": "Three Whips FC",
+      "location": "Highlands Park - Highlands South",
+      "playoff": false,
+      "start": "2026-12-17T20:00:00-08:00",
+      "uid": "9705.teamsideline.com"
+    },
+    {
+      "all_day": false,
+      "away": "Three Whips FC",
+      "end": "2027-01-07T19:00:00-08:00",
+      "home": "Suite Ballers",
+      "location": "Highlands Park - Highlands South",
+      "playoff": false,
+      "start": "2027-01-07T18:00:00-08:00",
+      "uid": "9708.teamsideline.com"
+    },
+    {
+      "all_day": false,
+      "away": "4th",
+      "end": "2027-01-14T19:00:00-08:00",
+      "home": "1st",
+      "location": "Highlands Park - Highlands South",
+      "playoff": true,
+      "start": "2027-01-14T18:00:00-08:00",
+      "uid": "9659.teamsideline.com"
+    },
+    {
+      "all_day": false,
+      "away": "3rd",
+      "end": "2027-01-14T20:00:00-08:00",
+      "home": "2nd",
+      "location": "Highlands Park - Highlands South",
+      "playoff": true,
+      "start": "2027-01-14T19:00:00-08:00",
+      "uid": "9660.teamsideline.com"
+    },
+    {
+      "all_day": false,
+      "away": "G2 Winner",
+      "end": "2027-01-14T21:00:00-08:00",
+      "home": "G1 Winner",
+      "location": "Highlands Park - Highlands South",
+      "playoff": true,
+      "start": "2027-01-14T20:00:00-08:00",
+      "uid": "9661.teamsideline.com"
+    }
+  ],
+  "id": "2026-fall-winter-coed-35",
+  "name": "2026 Fall/Winter Adult Soccer - Winter 2026 Coed 35+"
+}

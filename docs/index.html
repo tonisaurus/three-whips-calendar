@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three Whips FC Soccer Calendar</title>
+  <meta name="description" content="Subscribe to the Three Whips FC San Carlos Coed 35+ schedule in Google Calendar or Apple Calendar.">
+  <meta name="theme-color" content="#191724">
+  <style>
+    /* Rosé Pine (https://rosepinetheme.com/palette) */
+    :root {
+      color-scheme: dark;
+      --base: #191724;
+      --surface: #1f1d2e;
+      --overlay: #26233a;
+      --muted: #6e6a86;
+      --subtle: #908caa;
+      --text: #e0def4;
+      --gold: #f6c177;
+      --rose: #ebbcba;
+      --foam: #9ccfd8;
+      --highlight-low: #21202e;
+      --highlight-med: #403d52;
+      --highlight-high: #524f67;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2.5rem 1rem 4rem;
+      background: var(--base);
+      color: var(--text);
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main { max-width: 34rem; margin: 0 auto; }
+    h1 { font-size: 1.9rem; margin: 0 0 .25rem; letter-spacing: -0.01em; }
+    h1::after {
+      content: "";
+      display: block;
+      width: 3rem;
+      height: 4px;
+      margin-top: .5rem;
+      border-radius: 2px;
+      background: var(--gold);
+    }
+    .sub { color: var(--subtle); margin: .75rem 0 1.75rem; }
+    .sub span { display: block; }
+    .sub-tagline { font-size: 1.05em; font-weight: 500; }
+    .sub-detail { margin-top: .3rem; font-size: .95em; color: var(--muted); }
+    .sub-detail a { color: var(--subtle); }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--highlight-med);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .card h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+    .card p { margin: 0 0 .75rem; color: var(--subtle); }
+    .card ul { margin: .25rem 0 0; padding-left: 1.25rem; color: var(--subtle); }
+    .btn {
+      display: inline-block;
+      padding: .65rem 1rem;
+      border-radius: 8px;
+      background: var(--foam);
+      color: var(--base);
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 .5rem .5rem 0;
+    }
+    .btn:hover { filter: brightness(1.1); }
+    .url { display: flex; gap: .5rem; align-items: stretch; }
+    .url input {
+      flex: 1;
+      min-width: 0;
+      padding: .6rem .7rem;
+      border: 1px solid var(--highlight-med);
+      border-radius: 8px;
+      background: var(--highlight-low);
+      color: var(--text);
+      font: 14px ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .url button {
+      padding: .6rem .9rem;
+      border-radius: 8px;
+      border: 1px solid var(--highlight-high);
+      background: var(--overlay);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    footer { color: var(--subtle); font-size: .85rem; margin-top: 2rem; }
+    footer a { color: var(--rose); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Three Whips FC Soccer</h1>
+  <p class="sub">
+    <span class="sub-tagline">For folks who like things in their calendars 🙂</span>
+    <span class="sub-detail">Games, kickoff times, fields and playoff slots. Scores and standings live on the
+      <a href="https://teamsideline.com/sites/sancarlosca/schedules">league site</a>.</span>
+  </p>
+
+  <section class="card">
+    <h2>Google Calendar</h2>
+    <p>Opens Google Calendar and asks you to add the subscription. On a phone, do this in a browser signed in to your Google account; the Google Calendar app then picks it up
+      (though you may need to make sure the subscription is checked in the app).</p>
+    <a class="btn" id="google" href="#">Add to Google Calendar</a>
+    <ul>
+      <li>If the button doesn't work: open Google Calendar on the web, click the + next to "Other calendars", choose "From URL" and paste the link below.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Apple Calendar</h2>
+    <p>Opens Calendar and asks you to subscribe.</p>
+    <a class="btn" id="apple" href="#">Add to Apple Calendar</a>
+    <ul>
+      <li>On iPhone you can also go to Settings &rarr; Calendar &rarr; Accounts &rarr; Add Account &rarr; Other &rarr; Add Subscribed Calendar and paste the link below.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Calendar link</h2>
+    <p>Subscribe to this URL rather than importing the file so you keep getting updates.</p>
+    <div class="url">
+      <input id="url" type="text" readonly aria-label="Calendar URL">
+      <button id="copy" type="button">Copy</button>
+    </div>
+  </section>
+
+  <footer>
+    Data comes from the <a href="https://teamsideline.com/sites/sancarlosca/schedules">San Carlos Parks and Recreation</a> league calendar and is checked a couple of times a day for updates.
+    If the league ever changes how it publishes schedules, this will likely stop updating, in which case it'll be so long, farewell, auf wiedersehn, goodnight 🫡
+  </footer>
+</main>
+<script>
+  // Derive the feed URL from wherever this page is hosted, so a fork or rename keeps working.
+  const feed = new URL("three-whips.ics", window.location.href);
+  const webcal = "webcal://" + feed.host + feed.pathname;
+  document.getElementById("url").value = feed.href;
+  document.getElementById("apple").href = webcal;
+  document.getElementById("google").href = "https://calendar.google.com/calendar/r?cid=" + encodeURIComponent(webcal);
+  document.getElementById("copy").addEventListener("click", async () => {
+    const input = document.getElementById("url");
+    input.select();
+    try { await navigator.clipboard.writeText(input.value); } catch (_) { document.execCommand("copy"); }
+    const button = document.getElementById("copy");
+    button.textContent = "Copied";
+    setTimeout(() => (button.textContent = "Copy"), 1500);
+  });
+</script>
+</body>
+</html>

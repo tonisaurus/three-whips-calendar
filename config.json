@@ -1,0 +1,17 @@
+{
+  "team": "Three Whips FC",
+  "calendar_name": "Three Whips FC Soccer",
+  "timezone": "America/Los_Angeles",
+  "game_minutes": 60,
+  "seasons": [
+    {
+      "id": "2026-fall-winter-coed-35",
+      "feed": "http://tmsdln.com/3qptr",
+      "schedule_page": "https://teamsideline.com/sites/sancarlosca/schedule/741374/Coed-35"
+    }
+  ],
+  "output": "docs/three-whips.ics",
+  "state_file": "state.json",
+  "venues_file": "venues.json",
+  "cache_dir": "seasons"
+}
